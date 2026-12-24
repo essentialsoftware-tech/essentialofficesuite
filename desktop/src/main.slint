@@ -1,0 +1,115 @@
+import { Button } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    title: "Essential Office Suite";
+    preferred-width: 1100px;
+    preferred-height: 760px;
+    background: #F5F4FB;
+    property <bool> mcp-connected: false;
+
+    VerticalLayout {
+        padding: 32px;
+        spacing: 16px;
+
+        Text {
+            text: "Essential Office Suite";
+            font-size: 28px;
+            font-weight: 700;
+            color: #1C1B24;
+        }
+        Text {
+            text: "Documentos, hojas de cálculo y presentaciones en un solo lugar.";
+            font-size: 16px;
+            color: #5F5B6E;
+        }
+        Rectangle {
+            background: #6D4AFF;
+            border-radius: 24px;
+            preferred-height: 190px;
+
+            VerticalLayout {
+                padding: 24px;
+                spacing: 12px;
+
+                Text {
+                    text: "Tu espacio de trabajo";
+                    font-size: 22px;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                }
+                Text {
+                    text: "Crea, edita y colabora sin salir de Essential Office Suite.";
+                    font-size: 16px;
+                    color: #FFFFFF;
+                }
+                Button {
+                    text: "Nuevo documento";
+                    preferred-width: 180px;
+                }
+            }
+        }
+        Text {
+            text: "Recientes";
+            font-size: 20px;
+            font-weight: 600;
+            color: #1C1B24;
+        }
+        Rectangle {
+            background: #FFFFFF;
+            border-radius: 16px;
+            preferred-height: 64px;
+
+            HorizontalLayout {
+                padding: 16px;
+
+                Text {
+                    text: "Propuesta comercial.docx";
+                    font-size: 16px;
+                    color: #1C1B24;
+                }
+            }
+        }
+        Rectangle {
+            background: #FFFFFF;
+            border-radius: 16px;
+            preferred-height: 64px;
+
+            HorizontalLayout {
+                padding: 16px;
+
+                Text {
+                    text: "Presupuesto 2026.xlsx";
+                    font-size: 16px;
+                    color: #1C1B24;
+                }
+            }
+        }
+        Rectangle {
+            background: #EEE9FF;
+            border-radius: 24px;
+            preferred-height: 160px;
+
+            VerticalLayout {
+                padding: 24px;
+                spacing: 12px;
+
+                Text {
+                    text: root.mcp-connected ? "Cuenta conectada" : "Conector MCP";
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #1C1B24;
+                }
+                Text {
+                    text: root.mcp-connected ? "Vista previa de la conexión con cuenta." : "Vista previa de la interfaz. La conexión real requiere el backend.";
+                    font-size: 14px;
+                    color: #5F5B6E;
+                }
+                Button {
+                    text: root.mcp-connected ? "Desconectar" : "Conectar cuenta";
+                    preferred-width: 180px;
+                    clicked => { root.mcp-connected = !root.mcp-connected; }
+                }
+            }
+        }
+    }
+}
