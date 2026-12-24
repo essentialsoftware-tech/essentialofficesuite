@@ -1,0 +1,9 @@
+[package]
+name = "essential-office-suite"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.7" }
+gtk = { package = "gtk4", version = "0.9" }
