@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "tools platform-tools platforms;android-35 build-tools;35.0.0"
+      - name: Build Android APK
+        working-directory: mobile
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: essential-office-suite-android
+          path: mobile/app/build/outputs/apk/debug/app-debug.apk
+
+  desktop-linux:
+    name: Desktop Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build desktop Linux
+        working-directory: desktop
+        run: cargo build --release
+      - name: Upload desktop Linux
+        uses: actions/upload-artifact@v4
+        with:
+          name: essential-office-suite-linux
+          path: desktop/target/release/essential-office-suite
+
+  desktop-windows:
+    name: Desktop Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build desktop Windows
+        working-directory: desktop
+        shell: pwsh
+        run: cargo build --release
+      - name: Upload desktop Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: essential-office-suite-windows
+          path: desktop/target/release/essential-office-suite.exe

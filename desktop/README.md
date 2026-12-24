@@ -1,28 +1,21 @@
 # Essential Office Suite for desktop
 
-Aplicación de escritorio nativa en Rust con GTK4 y libadwaita.
+Aplicación de escritorio en Rust con Slint, compatible con Linux y Windows.
 
-## Dependencias del sistema
-
-Debian o Ubuntu:
+## Compilar
 
 ```bash
-sudo apt install pkg-config libgtk-4-dev libadwaita-1-dev
+cd desktop
+cargo build --release
 ```
 
-Fedora:
-
-```bash
-sudo dnf install pkgconf-pkg-config gtk4-devel libadwaita-devel
-```
-
-## Compilar y ejecutar
+## Ejecutar
 
 ```bash
 cd desktop
 cargo run
 ```
 
-## Estado
+## CI
 
-Incluye una ventana libadwaita con selector de vistas para Inicio, Documentos y Conector MCP. La conexión real del Conector MCP requiere el servicio backend.
+El workflow `.github/workflows/build.yml` compila el APK de Android y los binarios de escritorio para Linux y Windows.

@@ -2,8 +2,10 @@
 name = "essential-office-suite"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.77"
 
 [dependencies]
-adw = { package = "libadwaita", version = "0.7" }
-gtk = { package = "gtk4", version = "0.9" }
+slint = { version = "=1.9.2", default-features = false, features = ["std", "backend-winit", "backend-winit-x11", "backend-winit-wayland", "renderer-software", "compat-1-2"] }
+
+[build-dependencies]
+slint-build = "=1.9.2"
